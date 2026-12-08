@@ -42,14 +42,20 @@ if (form) {
       "\nLearner's age: " + (data.get("learner_age") || "-") +
       "\nInterested in: " + data.get("service") +
       "\n\n" + data.get("message");
-    const link =
-      "mailto:" + OWNER_EMAIL +
-      "?subject=" + encodeURIComponent("Website enquiry") +
-      "&body=" + encodeURIComponent(body);
+    const subject = encodeURIComponent("Website enquiry");
+    const text = encodeURIComponent(body);
+    // Opens Gmail in the browser (works without an email app installed)
+    const gmailLink =
+      "https://mail.google.com/mail/?view=cm&fs=1&to=" + OWNER_EMAIL +
+      "&su=" + subject + "&body=" + text;
+    // Opens the computer's own email app (Outlook, Mail, etc.)
+    const mailtoLink =
+      "mailto:" + OWNER_EMAIL + "?subject=" + subject + "&body=" + text;
     showMessage(
-      'Sorry, the form could not be sent right now. ' +
-      '<a href="' + link + '">Click here to send your enquiry by email instead</a>, ' +
-      "or write to " + OWNER_EMAIL + "."
+      "Sorry, the form could not be sent right now. Your message is ready to send by email:<br />" +
+      '<a href="' + gmailLink + '" target="_blank" rel="noopener" class="btn" style="margin:0.6rem 0.4rem 0.4rem 0">Send with Gmail</a>' +
+      '<a href="' + mailtoLink + '" class="btn outline" style="margin:0.6rem 0 0.4rem">Use my email app</a>' +
+      "<br />Or write directly to " + OWNER_EMAIL + "."
     );
   }
 
