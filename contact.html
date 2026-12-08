@@ -50,13 +50,13 @@
             <p>💬 Please mention the learner's age and what support you are looking for, so Radha can reply with the right information.</p>
           </aside>
 
-          <!-- Form is sent to Radha's email by the free FormSubmit service -->
-          <form id="enquiry-form" class="enquiry-form" action="https://formsubmit.co/radha77murali@gmail.com" method="POST" novalidate>
-            <input type="hidden" name="_subject" value="New website enquiry" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value="" />
+          <!-- Form is sent to Radha's email by the free Web3Forms service -->
+          <form id="enquiry-form" class="enquiry-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="WEB3FORMS_KEY" />
+            <input type="hidden" name="subject" value="New website enquiry" />
+            <input type="hidden" name="from_name" value="Radha Murali website" />
             <!-- Honeypot: hidden from people, catches spam bots -->
-            <input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" />
+            <input type="checkbox" name="botcheck" style="display: none" tabindex="-1" autocomplete="off" />
 
             <p id="form-error" class="form-error" role="alert"></p>
 
@@ -101,7 +101,7 @@
               <textarea id="message" name="message" rows="5" placeholder="Tell Radha a little about the learner and what help you are looking for" required></textarea>
             </div>
 
-            <button type="submit" class="btn">Send Enquiry</button>
+            <button type="submit" class="btn" id="send-btn">Send Enquiry</button>
             <p class="form-note">Your details are only used to reply to your enquiry.</p>
           </form>
         </div>
